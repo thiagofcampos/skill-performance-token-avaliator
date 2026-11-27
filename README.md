@@ -49,35 +49,55 @@ Quando acionada sobre um repositório que integra LLMs ou agentes, a skill execu
 
 ## 3. Como Instalar
 
-### Opção A: Por projeto (apenas no repositório que deseja auditar)
+O formato da pasta (`SKILL.md` + `references/`) é 100% compatível tanto com o **Antigravity** quanto com o **Claude Code**.
 
-**Linux / macOS (Bash):**
-```bash
-mkdir -p .agents/skills
-cp -r /caminho/para/skill-performance-token-avaliator/.agents/skills/token-economy-auditor .agents/skills/
-```
+### No Antigravity
 
-**Windows (PowerShell):**
-```powershell
-New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
-Copy-Item -Recurse -Force C:\caminho\para\skill-performance-token-avaliator\.agents\skills\token-economy-auditor .agents\skills\
-```
+**Global — em todos os projetos (1 comando):**
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills" | Out-Null; Copy-Item -Recurse -Force .agents\skills\token-economy-auditor "$HOME\.gemini\config\skills\"
+  ```
+- **Linux / macOS (Bash):**
+  ```bash
+  mkdir -p ~/.gemini/config/skills && cp -r .agents/skills/token-economy-auditor ~/.gemini/config/skills/
+  ```
 
-### Opção B: Global (disponível em todos os seus projetos)
+**Por projeto (na raiz do repositório que deseja auditar):**
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force .agents\skills | Out-Null; Copy-Item -Recurse -Force C:\caminho\para\skill-performance-token-avaliator\.agents\skills\token-economy-auditor .agents\skills\
+  ```
+- **Linux / macOS (Bash):**
+  ```bash
+  mkdir -p .agents/skills && cp -r /caminho/para/skill-performance-token-avaliator/.agents/skills/token-economy-auditor .agents/skills/
+  ```
 
-**Linux / macOS (Bash):**
-```bash
-mkdir -p ~/.gemini/antigravity/skills
-cp -r /caminho/para/skill-performance-token-avaliator/.agents/skills/token-economy-auditor ~/.gemini/antigravity/skills/
-```
+---
 
-**Windows (PowerShell):**
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.gemini\antigravity\skills" | Out-Null
-Copy-Item -Recurse -Force C:\caminho\para\skill-performance-token-avaliator\.agents\skills\token-economy-auditor "$HOME\.gemini\antigravity\skills\"
-```
+### No Claude Code
 
-*(Caso utilize outro diretório global de configuração, como `~/.gemini/config/skills`, basta copiar a pasta `token-economy-auditor` para ele.)*
+No Claude Code, skills ficam em `~/.claude/skills/` (global) ou `.claude/skills/` (por projeto) e também podem ser chamadas direto pelo comando `/token-economy-auditor`.
+
+**Global — em todos os projetos (1 comando):**
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null; Copy-Item -Recurse -Force .agents\skills\token-economy-auditor "$HOME\.claude\skills\"
+  ```
+- **Linux / macOS (Bash):**
+  ```bash
+  mkdir -p ~/.claude/skills && cp -r .agents/skills/token-economy-auditor ~/.claude/skills/
+  ```
+
+**Por projeto (na raiz do repositório que deseja auditar):**
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force .claude\skills | Out-Null; Copy-Item -Recurse -Force C:\caminho\para\skill-performance-token-avaliator\.agents\skills\token-economy-auditor .claude\skills\
+  ```
+- **Linux / macOS (Bash):**
+  ```bash
+  mkdir -p .claude/skills && cp -r /caminho/para/skill-performance-token-avaliator/.agents/skills/token-economy-auditor .claude/skills/
+  ```
 
 ---
 
